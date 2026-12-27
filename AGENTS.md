@@ -8,7 +8,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Smoke:    `python -X utf8 $SKILL/scripts/emu.py build/mmppp_en.gba --out work/qa/smoke --route tools/routes/mainmenu.txt --smoke`
 - Warp:     scene list and routes in `tools/debug/scenes.md` (debug menu: poke state 0x0001 into 0x03001E00 from the main menu, `tools/debug/state.lua`); never ask the user to play to a scene
 - Release:  `python -X utf8 tools/release.py` (patch + verify; never publish without the user; `$SKILL` env var overrides the plugin path)
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 $SKILL/scripts/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original ROM: `rom/Mermaid Melody - Pichi Pichi Pitch (Japan).gba` (gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`; copy at work/orig.gba). Emulator: this repo's own copy in `tools/mesen/` (MesenCE 2.2.1, https://github.com/nesdev-org/MesenCE/releases/download/2.2.1/Mesen_2.2.1_Windows.zip; BIOS via fetch_emu.py gba-bios; gitignored; settings in `tools/emu-config/`). Savestates: `work/states/`.
